@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Belajar dari dasar dan latihan UAS Semester 4 dengan petunjuk dan pembahasan.">
+  <title>Ruang Belajar · Semester 4</title>
+  <link rel="stylesheet" href="dist/astryx.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="kurikulum.js"></script>
+  <script defer src="materi.js"></script>
+  <script defer src="belajar.js"></script>
+  <script defer src="dist/astryx.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ke materi</a>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">▤</span> Ruang Belajar</a>
+      <span>Semester 4</span>
+      <div id="progress-control"></div>
+    </div>
+  </header>
+  <div class="frame layout">
+    <aside>
+      <h2 class="eyebrow">Mata kuliah</h2>
+      <nav id="courses" aria-label="Mata kuliah"></nav>
+      <select id="mobile-courses" aria-label="Pilih mata kuliah"></select>
+      <a class="notes" href="../README.md">Catatan sembilan mata kuliah ↗</a>
+    </aside>
+    <main id="main" tabindex="-1" data-enter>
+      <div class="chapter">
+        <div id="course-meta" class="eyebrow"></div>
+        <h1 id="course-title"></h1>
+        <div class="scope-control"><label for="scope">Cakupan materi</label><select id="scope"></select></div>
+        <div id="mode-control" class="tabs"></div>
+      </div>
+      <section id="lesson" aria-label="Pelajaran"></section>
+      <section id="practice" aria-label="Latihan soal" hidden></section>
+      <p id="storage-notice" role="status" hidden>Browser ini tidak mengizinkan penyimpanan otomatis. Unduh progres sebelum menutup halaman.</p>
+    </main>
+  </div>
+  <dialog id="progress-dialog" aria-labelledby="progress-title">
+    <div class="dialog-head"><h2 id="progress-title">Progres belajar</h2><form method="dialog"><button class="quiet">Tutup</button></form></div>
+    <div id="progress-content"></div>
+    <button id="export" class="primary">Unduh catatan (.md)</button>
+  </dialog>
+</body>
+</html>
