@@ -137,9 +137,10 @@ function render() {
     '<option value="' + (i + 1) + '">' + escapeHtml(scopeLabel(course, i + 1)) + "</option>"
   ).join("");
   $("scope").value = scope;
-  for (const mode of ["lesson", "practice"]) $(mode).hidden = view !== mode;
+  for (const mode of ["lesson", "practice", "module-practice"]) $(mode).hidden = view !== mode;
   if (view === "lesson") renderLesson();
-  else renderPractice();
+  else if (view === "practice") renderPractice();
+  else if (window.ModulePractice) window.ModulePractice.render(state.course, scope);
 }
 
 function renderLesson() {
@@ -538,7 +539,7 @@ function chooseCourse(id) {
   state.course = course.id;
   scope = state.scopes[course.id] || "all";
   persist();
-  setView("lesson", true);
+  setView(view === "module-practice" ? "module-practice" : "lesson", true);
 }
 
 $("courses").onclick = (event) => {

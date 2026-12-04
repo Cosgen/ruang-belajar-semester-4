@@ -20,6 +20,7 @@ function StudyModes() {
     <SegmentedControl label="Mode belajar" value={mode} onChange={(value) => window.study.setView(value)}>
       <SegmentedControlItem value="lesson" label="Belajar dari dasar" />
       <SegmentedControlItem value="practice" label="Latihan soal" />
+      <SegmentedControlItem value="module-practice" label="Latihan Soal Modul" />
     </SegmentedControl>
   );
 }
