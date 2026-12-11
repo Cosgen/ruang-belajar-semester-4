@@ -395,6 +395,127 @@ const december13Reasons = {
   ]
 };
 
+// Examples use the same [module][formative test][question] positions as the reasons.
+const december13Examples = {
+  STSI4402: [
+    [
+      ["Di sebuah toko, manajer SDM mengatur cuti pegawai. Tim tata kelola TI menentukan siapa yang boleh melihat data penjualan dan siapa yang menyetujui perubahan aplikasi kasir.", "Mengganti warna struk cukup disetujui kepala toko. Mengganti sistem pembayaran perlu diuji dulu dan disetujui bagian keuangan karena risikonya lebih besar."],
+      ["Setiap bulan, tim kasir menghitung waktu pemulihan mesin. Setelah menemukan penyebab paling sering, tim memperbaikinya dan mengukur lagi bulan berikutnya."]
+    ],
+    [
+      ["Kalau pembeli sering batal karena pembayaran lambat, perbaiki pembayaran dulu. Membeli layar baru di kantor belum menjawab masalah pelanggan itu.", "Auditor mengambil sepuluh tagihan dan melihat apakah semuanya disetujui orang kedua. Pemeriksaan itu menunjukkan apakah aturan dipakai dalam praktik."],
+      ["Jika portal sering macet saat pendaftaran dibuka, tim operasi melaporkan jam dan jumlah pengguna yang terdampak. Informasi ini membantu pimpinan menetapkan target kapasitas baru."]
+    ],
+    [
+      ["Pemilik kedai menyewa penyimpanan daring untuk arsip foto. Ia membayar layanan sesuai pemakaian tanpa membeli perangkat penyimpanan sendiri.", "Saat menitipkan arsip di gudang, kamu meminta catatan siapa yang bisa masuk. Untuk penyimpanan awan, penyedia bisa menunjukkan laporan kontrol akses sebagai bukti serupa."],
+      ["Sebuah koperasi membatasi siapa yang bisa membaca data anggota, mencatat perubahan, dan menguji apakah salinan cadangannya bisa dikembalikan."]
+    ],
+    [
+      ["Kampus membangun satu layanan cek status mahasiswa yang dipanggil beberapa aplikasi. Itu contoh SOA. Saat kampus berlangganan aplikasi rapat yang dioperasikan penyedia, itu contoh SaaS.", "Aplikasi toko dan aplikasi kurir sama-sama memakai layanan cek alamat. Selama format masukan dan hasilnya tetap sama, tim dapat memperbaiki layanan itu tanpa merombak kedua aplikasi."],
+      ["Sebelum mengganti server, teknisi membuka daftar komponennya dan menemukan bahwa server dipakai aplikasi gudang dan kasir. Kedua aplikasi ikut dijadwalkan untuk diuji."]
+    ],
+    [
+      ["Di kantor, aturan penggantian biaya tersimpan dalam tiga versi. ECM membantu pegawai membuka satu versi resmi, melihat riwayat perubahan, dan menemukan siapa yang menyetujuinya.", "Pegawai bisa menemukan formulir terbaru dari satu tempat. Waktu mencari file turun dan pekerjaan tidak perlu diulang karena memakai formulir lama."],
+      ["Audit TI bisa memeriksa siapa yang dapat masuk ke aplikasi pembukuan. Audit keuangan menilai apakah saldo dan pencatatan yang dihasilkan sudah benar."]
+    ],
+    [
+      ["Cabang yang menemukan transaksi ganda melaporkannya dan menyimpan jejak koreksi. Manajer tidak menyembunyikan kejadian itu hanya agar laporan cabang terlihat bagus.", "Petugas menemukan tagihan fiktif dan memakai kanal laporan internal yang berwenang memeriksa bukti. Melaporkan dugaan itulah peran whistleblower."],
+      ["Akun resmi kampus bermanfaat untuk mengumumkan jadwal. Kampus juga perlu menentukan siapa yang boleh mengunggah agar data mahasiswa tidak ikut tersebar."]
+    ]
+  ],
+  STSI4209: [
+    [
+      ["Bayangkan toko menyiapkan etalasenya sebelum hari pembukaan. Pekerjaan persiapan dan hari ketika publik pertama kali bisa mengunjunginya adalah dua peristiwa berbeda.", "Mengambil PDF dari portal ke ponsel adalah download. Mengirim tugas dari ponsel ke portal adalah upload."],
+      ["Pada halaman jadwal, HTML menandai nama mata kuliah sebagai judul dan jadwal sebagai tabel. CSS dapat memberi jarak antarkolom dan warna pada baris."],
+      ["Halaman yang hanya berisi jam buka warung bisa memiliki judul dan paragraf tanpa input. Input baru dibutuhkan, misalnya saat pengunjung dapat memasukkan nama untuk reservasi."]
+    ],
+    [
+      ["Satu aturan memberi semua judul warna hitam, sementara aturan yang lebih khusus memberi judul pengumuman warna biru. Keduanya ada di CSS. Browser menentukan aturan yang berlaku untuk tiap judul.", "Ketika ujian menanyakan tahun CSS menurut modul, ingat 1996 sebagai tonggak standar pertama, seperti membedakan tahun rancangan dibuat dari tahun rancangan disahkan."],
+      ["Tombol tambah barang bisa langsung menaikkan angka keranjang di layar. Untuk perubahan tampilan itu, browser menjalankan kode JavaScript di perangkat pengguna."]
+    ],
+    [
+      ["Kamu menulis kode judul di Notepad. Notepad menampilkan karakter yang kamu ketik, sebagaimana buku catatan menyimpan naskah.", "Setelah menyimpan file HTML, kamu membukanya di Chrome. Chrome menampilkan judul sebagai judul halaman, bukan sebagai deretan tag mentah."]
+    ],
+    [
+      ["Bootstrap bisa membuat tombol dan susunan kolom terlihat konsisten. Vue bisa menghubungkan tombol tambah ke data keranjang agar angka di layar ikut berubah.", "Jika seseorang menyebut sebuah framework «enable», tanyakan apa yang dimungkinkan. Pernyataan seperti «tampilan otomatis mengikuti perubahan data» bisa ditunjukkan dengan contoh."],
+      ["Saat jumlah barang berubah dari 1 menjadi 2, tampilan keranjang yang memakai data itu ikut menunjukkan 2 tanpa harus mengetik ulang teksnya."],
+      ["Tulisan «Stok habis» muncul ketika jumlah stok nol. Setelah stok ditambah, kondisi itu salah sehingga tulisan tidak dirender lagi."]
+    ],
+    [
+      ["Jika state menyimpan alamat foto terbaru, v-bind dapat meneruskannya ke atribut src sehingga gambar berganti saat alamat berubah.", "Saat mengetik nama pada formulir, state nama ikut berubah. Saat pengguna menekan Reset dan state dikosongkan, kotak nama ikut kosong. Itulah dua arah."],
+      ["Jika jumlah dan harga satuan berubah, computed dapat menghasilkan total baru. Template cukup menampilkan total itu."],
+      ["Jika bilangan bernilai 5, ekspresi {{ bilangan + 2 }} menampilkan 7. Dua kurung kurawal meminta Vue menghitung ekspresinya."]
+    ],
+    [
+      ["Ketika pengguna mengganti kota pengiriman, watch dapat memicu pengambilan daftar kurir untuk kota baru.", "Harga satuan 10 ribu dan jumlah 3 menghasilkan total 30 ribu. Computed menyajikan total turunan itu, sedangkan tindakan seperti mengirim email membutuhkan penangan tersendiri."]
+    ],
+    [
+      ["Nilai 12 dan 2.5 dapat dijumlahkan menjadi 14.5. Jika 12 disimpan sebagai teks, nilainya mungkin perlu diubah menjadi angka sebelum dihitung.", "Kotak «Ambil di toko» hanya punya dua keadaan: dipilih atau tidak. Boolean menyimpan keadaan itu sebagai true atau false."],
+      ["Database menyimpan nama «andi». Filter tampilan pada versi di BMP bisa menampilkannya sebagai «ANDI» pada kartu tanpa mengubah data tersimpan."],
+      ["Menekan Enter di kotak pencarian dapat memanggil fungsi cari. v-on menghubungkan kejadian penekanan tombol itu ke fungsi."]
+    ],
+    [
+      ["Dua kartu makanan dapat dibuat dari komponen yang sama. Kartu pertama menerima nama Nasi Goreng dan kartu kedua menerima nama Soto, sehingga masing-masing tampil dengan isi sendiri.", "Aplikasi dipasang di satu titik pada halaman. Kartu produk muncul di dalam aplikasi karena dipanggil dari template induk, tanpa memasang titik el baru untuk tiap kartu."],
+      ["Elemen canvas seperti kertas kosong. Kode gambar menentukan di koordinat mana garis dan lingkaran diletakkan."],
+      ["Saat panel bantuan ditutup, transition bisa membuat panel memudar dulu sebelum hilang, sehingga pengguna dapat mengikuti perpindahan tampilan."]
+    ],
+    [
+      ["Pada toko, DBMS menyimpan daftar produk dan membantu kasir mengambil atau memperbarui stok. Data adalah catatannya, sedangkan DBMS adalah perangkat yang mengelolanya.", "Kalau kasir bertanya «produk mana yang stoknya di bawah lima?», SQL memungkinkan pertanyaan itu ditulis sebagai permintaan data yang bisa dijalankan basis data."]
+    ]
+  ],
+  FSAP4102: [
+    [
+      ["Untuk menyelidiki antrean kantor, kamu bisa mulai dari cara seorang petugas memeriksa berkas. Setelah itu, baru lihat koordinasi tim dan aturan kantor secara keseluruhan.", "Mengapa seorang petugas kehilangan semangat dan bagaimana kepala loket mendukung tim adalah pertanyaan mikro. Bagaimana seluruh kantor merespons aturan baru adalah pertanyaan yang lebih luas."],
+      ["Komunitas kecil awalnya bisa berkoordinasi lewat satu grup. Setelah anggotanya ratusan, komunitas mulai membutuhkan pembagian peran dan prosedur baru."],
+      ["Kantor ingin layanan cepat, tetapi hanya beberapa petugas terlatih memeriksa berkas rumit. Desain kerja harus menyesuaikan target layanan dengan keahlian petugas."]
+    ],
+    [
+      ["Pada loket, seorang petugas memeriksa kelengkapan dan seorang lainnya menyetujui. Aliran klasik akan menyoroti kejelasan pembagian tugas dan wewenang itu.", "Jika petugas dipilih karena kenal pimpinan, warga bisa mendapat layanan berbeda. Aturan seleksi berdasarkan keahlian membantu membuat keputusan pengangkatan lebih konsisten."],
+      ["Bayangkan analis hanya memeriksa jadwal dan alur kerja di dalam pabrik. Pemasok, pelanggan, dan perubahan pasar dikesampingkan dalam modelnya."],
+      ["Di kedai, bagian belanja yang terlambat membeli beras akan mengganggu dapur dan penjualan. Ketiganya berbeda tugas tetapi saling bergantung."]
+    ],
+    [
+      ["Sebuah koperasi membuat alur persetujuan agar pinjaman bisa diproses cepat dan tetap diperiksa. Pembagian tanggung jawab itu dipilih karena mendukung tujuan layanan.", "Ketika warung berkembang, orang yang sama tidak lagi membeli bahan, memasak, dan mencatat semuanya. Tugas dibagi menjadi beberapa fungsi khusus."],
+      ["Kurir yang melayani kota dan pegunungan mungkin memberi cabang keleluasaan memilih jadwal. Rute dan cuaca di dua wilayah berbeda sehingga satu aturan pusat kurang cocok."],
+      ["Produsen makanan bisa membentuk divisi untuk penjualan eceran dan katering. Eceran membutuhkan banyak kemasan kecil, sementara katering mengurus pesanan dalam jumlah besar."]
+    ],
+    [
+      ["Warung bisa ditekan sekaligus oleh harga bahan yang naik, pelanggan yang menginginkan jam buka lebih panjang, dan pemasok yang mengubah jadwal pengiriman.", "Puskesmas yang menemukan banyak warga sulit datang pagi dapat menyesuaikan jam layanan agar lebih cocok dengan kebutuhan warga."],
+      ["Jika permintaan naik, penyesuaian jadwal kerja menunjukkan kecocokan dengan lingkungan. Jika satu pemasok menguasai bahan penting, mencari pemasok tambahan bisa mengurangi ketergantungan."],
+      ["Saat bahan sering terlambat, kedai bisa mengubah jadwal produksi di dalam dan mencari pemasok cadangan di luar. Dua tindakan itu menangani dua sisi masalah."]
+    ],
+    [
+      ["Ketika warga kembali ke kantor, petugas menemukan riwayat permohonannya dari nomor berkas. Warga tidak harus mengisi semua data lagi.", "Jika cabang berwenang menyetujui pembelian kecil, perangkat lunak perlu menyediakan akses persetujuan di cabang, bukan selalu mengirim transaksi ke pusat."],
+      ["Mencetak struk biasanya rutin dengan langkah tetap. Mendiagnosis penyebab mesin berisik bisa memunculkan banyak kasus berbeda dan membutuhkan pengetahuan teknisi."],
+      ["Ponsel masa kini bisa menghitung, menayangkan video, dan memungkinkan panggilan. Tiga fungsi yang dulu identik dengan perangkat terpisah kini hadir dalam satu perangkat."]
+    ],
+    [
+      ["«Antrean rata-rata di bawah 15 menit» adalah tujuan. Menambah loket pada jam ramai dan mengubah jadwal staf adalah bagian strategi untuk mencapainya.", "Koperasi ingin menyelesaikan permohonan lebih cepat. Ia menyederhanakan formulir dan menugaskan dua petugas pada jam sibuk. Target, tindakan, dan sumber daya terlihat di contoh itu."],
+      ["Direksi yang memiliki unit toko dan unit pengiriman menentukan unit mana yang diperluas serta layanan apa yang digunakan bersama. Itu keputusan strategi tingkat korporasi."],
+      ["Kedai yang punya resep tahan lama melihat permintaan antar-kota meningkat. Strategi mengirim produk kemasan masuk akal karena kemampuan internal cocok dengan peluang di luar."]
+    ],
+    [
+      ["Pemasaran dan produksi sama-sama ingin tambahan anggaran. Keputusan akhirnya berada di manajemen atas, sehingga keduanya berusaha meyakinkan pengambil keputusan.", "Jika manajer baru dapat mengubah pembagian anggaran cabang, beberapa kelompok akan mendukung kandidat yang dianggap memahami kebutuhan mereka."],
+      ["Seorang kepala bagian bisa memberi promosi kepada staf yang berkinerja baik. Pengaruhnya berasal dari imbalan yang bisa ia berikan."],
+      ["Dua tim diminta mengusulkan cara mempercepat pelayanan. Persaingan yang diatur dengan aturan adil dapat menghasilkan ide yang lebih baik tanpa perlu menjadi konflik pribadi."]
+    ],
+    [
+      ["Dua kantor punya aturan keluhan serupa. Di satu kantor, masalah diceritakan terbuka saat rapat. Di kantor lain, orang cenderung diam. Kebiasaan itu membedakan budaya keduanya.", "Jika seluruh tim memahami «cepat tanggap» sebagai memberi kabar awal kepada warga pada hari yang sama, makna bersama itu membantu mereka bertindak konsisten."],
+      ["Seragam dan papan aturan bisa dilihat langsung. Asumsi bahwa pelanggan selalu didahulukan perlu disimpulkan dari cara anggota bertindak."],
+      ["Pegawai baru ikut mendampingi senior di loket. Dari cara senior menyapa warga dan menangani keluhan, ia belajar prioritas pelayanan yang diharapkan."]
+    ],
+    [
+      ["Souvenir yang melambangkan kota tertentu mungkin diproduksi di negara lain, lalu dijual lewat jaringan distribusi lintas negara.", "Program layanan daring perlu kebijakan dan anggaran. Warga baru merasakan manfaatnya jika birokrasi dapat mengelola permohonan dan memperbaiki kendala pelayanan."],
+      ["Anggota komunitas bisa memilih sumber informasi sendiri. Saat membagikan kabar ke grup, ia tetap perlu mempertimbangkan dampaknya dan memeriksa apakah kabar itu benar."],
+      ["Dulu satu kantor mengirim laporan kurir ke beberapa cabang. Sekarang satu unggahan dapat dibaca semua cabang sekaligus. Perubahan kapasitas dan kecepatan itulah yang menghubungkan lebih banyak tempat."]
+    ]
+  ]
+};
+
+function formativeExample(courseId, question) {
+  return december13Examples[courseId]?.[question.m - 1]?.[question.tf - 1]?.[question.n - 1];
+}
+
 function formativeReason(courseId, question) {
   if (Object.hasOwn(december13Reasons, courseId)) {
     return december13Reasons[courseId][question.m - 1]?.[question.tf - 1]?.[question.n - 1];

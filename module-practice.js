@@ -227,6 +227,12 @@
         if (reason) {
           const explanation = el("div", "mp-explanation");
           explanation.append(el("strong", "", "Kenapa jawabannya begitu?"), el("p", "", reason));
+          const example = formativeExample(courseId, q);
+          if (example) {
+            const illustration = el("div", "mp-example");
+            illustration.append(el("strong", "", "Contoh kasus atau analogi"), el("p", "", example));
+            explanation.append(illustration);
+          }
           fb.append(explanation);
         } else {
           fb.append(el("p", "muted", `Alasan khusus soal ini belum ditulis. Rujukan: BMP ${courseData.book}, Modul ${q.m}, Tes Formatif ${q.tf}.`));
