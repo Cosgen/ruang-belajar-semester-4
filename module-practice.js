@@ -221,7 +221,18 @@
         saveStore();
         onUpdate();
       });
-      fb.append(fbTop, retryBtn);
+      fb.append(fbTop);
+      if (Object.hasOwn(formativeReasons, courseId)) {
+        const reason = formativeReason(courseId, q);
+        if (reason) {
+          const explanation = el("div", "mp-explanation");
+          explanation.append(el("strong", "", "Kenapa jawabannya begitu?"), el("p", "", reason));
+          fb.append(explanation);
+        } else {
+          fb.append(el("p", "muted", `Alasan khusus soal ini belum ditulis. Rujukan: BMP ${courseData.book}, Modul ${q.m}, Tes Formatif ${q.tf}.`));
+        }
+      }
+      fb.append(retryBtn);
       card.append(fb);
     }
 
