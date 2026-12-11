@@ -222,21 +222,16 @@
         onUpdate();
       });
       fb.append(fbTop);
-      if (Object.hasOwn(formativeReasons, courseId) || Object.hasOwn(december13Reasons, courseId)) {
-        const reason = formativeReason(courseId, q);
-        if (reason) {
-          const explanation = el("div", "mp-explanation");
-          explanation.append(el("strong", "", "Kenapa jawabannya begitu?"), el("p", "", reason));
-          const example = formativeExample(courseId, q);
-          if (example) {
-            const illustration = el("div", "mp-example");
-            illustration.append(el("strong", "", "Contoh kasus atau analogi"), el("p", "", example));
-            explanation.append(illustration);
-          }
-          fb.append(explanation);
-        } else {
-          fb.append(el("p", "muted", `Alasan khusus soal ini belum ditulis. Rujukan: BMP ${courseData.book}, Modul ${q.m}, Tes Formatif ${q.tf}.`));
-        }
+      const details = getFormativeExplanation(courseId, q, chosen);
+      if (details) {
+        const explanation = el("div", "mp-explanation");
+        const heading = details.guided ? "Cara menalar soal ini" : "Kenapa jawabannya begitu?";
+        explanation.append(el("strong", "", heading), el("p", "", details.reason));
+        const illustration = el("div", "mp-example");
+        const exampleTitle = details.guided || details.relatedExample ? "Contoh untuk memahami materi" : "Contoh kasus atau analogi";
+        illustration.append(el("strong", "", exampleTitle), el("p", "", details.example));
+        explanation.append(illustration, el("p", "muted", `Rujukan: BMP ${courseData.book}, Modul ${q.m}, Tes Formatif ${q.tf}.`));
+        fb.append(explanation);
       }
       fb.append(retryBtn);
       card.append(fb);

@@ -516,6 +516,30 @@ function formativeExample(courseId, question) {
   return december13Examples[courseId]?.[question.m - 1]?.[question.tf - 1]?.[question.n - 1];
 }
 
+const businessModuleOne = {
+  1: {
+    3: ["Frasa tentang keunggulan kompetitif dalam lingkungan yang bergejolak merujuk ke Jeston dan Nelis dalam BMP. Mereka mengaitkan pengelolaan proses dengan kemampuan organisasi merespons perubahan pasar.", "Ketika pembeli pindah ke belanja daring, toko yang cepat mengubah proses pemesanan dan pengiriman punya peluang mempertahankan pelanggan."],
+    4: ["Dalam konteks soal, globalisasi membuka akses ke lokasi produksi dan pemasok yang biayanya berbeda. Perusahaan dapat memilih kombinasi yang lebih efisien bila penghematan melebihi tambahan biaya logistik.", "Produsen membandingkan pemasok dalam dan luar negeri dengan menghitung harga, kirim, dan risiko keterlambatan sebelum memilih."],
+    5: ["BMP mengaitkan rumusan ini dengan Hutton. Petunjuknya adalah analisis proses dapat berdiri sebagai usaha perbaikan atau menjadi bagian dari proyek yang lebih luas seperti penerapan ERP atau perancangan ulang proses.", "Toko bisa menganalisis alur retur untuk proyek kecil. Analisis yang sama juga dibutuhkan jika seluruh pencatatan dipindah ke ERP."],
+    6: ["Proses yang direncanakan membuat kebutuhan sumber daya dan titik risiko terlihat sebelum pekerjaan dimulai. Tim dapat membuang langkah ganda dan menetapkan pemeriksaan pada pekerjaan yang rawan salah.", "Sebelum membeli stok, toko mengecek catatan gudang. Pemeriksaan sederhana itu membantu mencegah pesanan berlebih."],
+    7: ["Kalimat pertama menggambarkan peningkatan produktivitas melalui alur kerja yang lebih baik. Soal memasangkannya langsung dengan label pengurangan kesalahan manusia. Manfaat itu berkaitan, tetapi mengukur hal berbeda: jumlah hasil per waktu dan frekuensi kesalahan.", "Memindah printer lebih dekat dapat mempercepat pelayanan. Menambahkan pemeriksaan nomor pelanggan membantu mengurangi kesalahan."],
+    8: ["Kata pentingnya «dimanfaatkan dengan benar». Teknologi bisa memberi manfaat ketika menjawab kebutuhan proses dan orang tahu cara memakainya.", "Aplikasi stok membantu toko bila pegawai mencatat barang masuk dan keluar secara teratur. Data yang tidak diperbarui tetap menyulitkan pembelian barang."],
+    9: ["Istilah business analytics mencakup analisis data bisnis yang luas. Keterlibatan dan loyalitas pengguna perlu indikator tertentu, sehingga menyebut business analytics sebagai satu alat khusus untuk keduanya kurang tepat.", "Toko dapat menilai keterlibatan dari kunjungan berulang dan loyalitas dari pembelian ulang. Kedua ukuran bisa dianalisis bersama."],
+    10: ["Layanan pelanggan membantu menjawab kebutuhan dan menyelesaikan keluhan. Pengalaman itu memengaruhi apakah pelanggan percaya dan mau kembali.", "Pembeli menerima pesanan yang salah. Toko yang cepat menjelaskan dan menggantinya memberi pelanggan alasan untuk membeli lagi."]
+  },
+  2: {
+    2: ["Proses ada setiap kali pekerjaan berulang untuk menghasilkan sesuatu, meskipun langkahnya belum pernah dipetakan. Peta adalah dokumentasinya.", "Warung tetap menerima pesanan, memasak, dan menyerahkan makanan meski belum punya diagram atau petunjuk tertulis."],
+    3: ["Petunjuknya data dihasilkan dari aliran proses. Indikator kinerja proses mengukur bagaimana rangkaian kegiatan berjalan, seperti waktu penyelesaian atau banyaknya pesanan yang harus diperbaiki.", "Toko mengukur menit sejak pesanan diterima hingga siap diambil, lalu membandingkan nilainya antarpekan."],
+    4: ["Kata «sebelum menjadi masalah besar» mengarah pada penilaian berkelanjutan. Dengan memantau pola dari waktu ke waktu, tim bisa mendeteksi penurunan kecil dan bertindak lebih awal.", "Jika waktu layanan naik beberapa hari berturut-turut, kepala toko dapat memeriksa pembagian staf sebelum antrean makin panjang."],
+    5: ["Asisten virtual adalah sarana yang dapat membantu pengguna melalui percakapan atau langkah terpandu. CEO, CTO, dan pemimpin adalah peran manusia dalam organisasi.", "Asisten virtual bisa memberi status kiriman dan meneruskan kasus yang rumit ke petugas layanan."],
+    6: ["Identifikasi proses terutama menentukan proses mana yang ada dan bagaimana proses itu dikelompokkan atau diprioritaskan. Komunikasi dengan pemangku kepentingan mendukung pekerjaan itu, tetapi kemudahan berkomunikasi bukan tujuan utama kriteria pemilihan proses.", "Gudang membuat peta proses pengadaan, penyimpanan, dan pengiriman, lalu menetapkan proses prioritas berdasarkan manfaat dan masalah yang sering muncul."],
+    7: ["Inti Six Sigma adalah memakai data untuk menemukan variasi dan cacat lalu memperbaiki proses. Rangkaian yang umum dipelajari adalah DMAIC, yaitu Define, Measure, Analyze, Improve, dan Control.", "Pabrik botol mendefinisikan isi kurang, mengukur jumlah botol terdampak, mencari penyebabnya, memperbaiki mesin, lalu memantau hasilnya."],
+    8: ["Lean mencari pemborosan, yaitu pekerjaan atau sumber daya yang tidak membantu menghasilkan nilai yang dibutuhkan. Menghilangkan pemborosan bisa mempersingkat alur.", "Jika dua petugas memasukkan nomor pesanan yang sama ke sistem berbeda, toko bisa menyatukan pencatatan agar pekerjaan tidak dilakukan dua kali."],
+    9: ["Urutan aktivitas disebut proses karena langkah-langkahnya terhubung dan memberi hasil tertentu. Proses bisa melintasi bagian organisasi meski tiap bagian punya tugas berbeda.", "Penjualan menerima pesanan, gudang menyiapkan barang, lalu kurir mengirimkannya. Ketiganya bekerja menuju hasil yang sama."],
+    10: ["Teks soal yang tersimpan berupa penggalan kalimat. Kunci mencatat Benar. Gagasan yang dapat dipelajari dari potongan ini adalah bahwa langkah proses saling terhubung dan masing-masing menyumbang pada penyelesaian masalah.", "Kasir memverifikasi pembayaran dan gudang menyiapkan barang. Langkahnya berbeda, tetapi keduanya diperlukan agar pesanan sampai."]
+  }
+};
+
 function formativeReason(courseId, question) {
   if (Object.hasOwn(december13Reasons, courseId)) {
     return december13Reasons[courseId][question.m - 1]?.[question.tf - 1]?.[question.n - 1];
