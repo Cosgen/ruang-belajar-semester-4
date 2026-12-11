@@ -127,6 +127,10 @@ const originalQuestions = {
 
 function buildCourseBank(id) {
   const units = curriculum[id];
+  const clues = moduleClues[id];
+  const cases = clues && new Map(units.flatMap((unit, index) => unit.cards.map((card, position) => [
+    card, { concept: card[0], reason: card[2], clue: clues[index][position] }
+  ])));
   return units.flatMap((unit, unitIndex) => unit.cards.flatMap((card, cardIndex) => {
     const module = unitIndex + 1;
     const [concept, action, reason, scenario] = card;
@@ -155,13 +159,20 @@ function buildCourseBank(id) {
         "Ingat contoh ini: " + scenario, why),
       question(prefix + "-dasar", concept, "Seseorang mengusulkan tindakan ini: " + action + " Pertimbangan apa yang mendukungnya?", reason, distractors(2),
         "Cari hubungan antara tindakan yang dilakukan dan hasil yang bisa diterangkan.", why),
-      ...caseComparisons(prefix, card, nearby)
+      ...caseComparisons(prefix, card, nearby, cases)
     ];
+    if (cases) {
+      for (const [index, field] of [0, 1, 2, 3, 0, 1, 3, 2, 2].entries()) {
+        const item = variants[index];
+        const choices = new Map([card, ...nearby, alternate].map((entry) => [entry[field], cases.get(entry)]));
+        item.reasoning = { options: item.options.map((option) => [choices.get(option)]) };
+      }
+    }
     return variants.map((item) => ({ ...item, module }));
   }));
 }
 
-function caseComparisons(prefix, first, comparisons) {
+function caseComparisons(prefix, first, comparisons, cases) {
   const prompts = [
     [3, 0, "Dua kasus berikut membutuhkan konsep yang berbeda.", "Pilih konsep yang sesuai untuk kasus A lalu kasus B."],
     [3, 1, "Perhatikan dua kasus ini.", "Pilih tindakan yang paling sesuai untuk kasus A lalu kasus B."],
@@ -182,6 +193,15 @@ function caseComparisons(prefix, first, comparisons) {
         "Jawab bagian A dulu. Setelah itu cek apakah B membutuhkan konsep atau langkah yang sama.",
         "A berkaitan dengan " + first[0].toLowerCase() + ". " + first[2] + " B berkaitan dengan " +
         second[0].toLowerCase() + ". " + second[2]);
+      if (cases) {
+        const firstCase = cases.get(first);
+        const secondCase = cases.get(second);
+        const choices = new Map([
+          [pair(a, b), [firstCase, secondCase]], [pair(b, a), [secondCase, firstCase]],
+          [pair(a, a), [firstCase, firstCase]], [pair(b, b), [secondCase, secondCase]]
+        ]);
+        comparison.reasoning = { options: comparison.options.map((option) => choices.get(option)) };
+      }
       return { ...comparison, comparison: true };
     })
   );

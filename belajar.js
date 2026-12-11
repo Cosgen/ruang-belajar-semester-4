@@ -55,8 +55,12 @@ function sessionKey() {
   return scope === "all" ? course.id : course.id + ":" + scope;
 }
 
-function sourceLink(item, number) {
-  return "file:///D:/Kuliah/Semester%204/" + item.book + "/" + item.book + "_M" + number + ".pdf";
+function moduleReference(file, label) {
+  const reference = escapeHtml(label);
+  const content = location.protocol === "file:"
+    ? '<a href="file:///D:/Kuliah/Semester%204/' + escapeHtml(file) + '">' + reference + "</a>"
+    : reference;
+  return '<p class="source">' + content + "</p>";
 }
 
 function scopeLabel(item, value) {
@@ -150,7 +154,7 @@ function renderLesson() {
       escapeHtml(unit.title) + "</h2><p>Bayangkan situasinya, lalu hubungkan dengan konsep yang dipakai.</p>" +
       unit.cards.map((card) => '<section class="concept-note"><h3>' + escapeHtml(card[0]) + "</h3><p>" +
         escapeHtml(card[3]) + "</p><p><strong>Cara berpikirnya.</strong> " + escapeHtml(card[2]) + "</p></section>").join("") +
-      '<p class="source"><a href="' + sourceLink(course, scope) + '">Buka BMP ' + course.book + " Modul " + scope + "</a></p>" +
+      moduleReference(course.book + "/" + course.book + "_M" + scope + ".pdf", "BMP " + course.book + " · Modul " + scope) +
       '<div class="row"><button id="to-practice" class="primary">Latihan modul ini</button></div></article>';
     $("to-practice").onclick = () => setView("practice", true);
     return;
@@ -168,7 +172,7 @@ function renderLesson() {
     '<article class="card"><p class="eyebrow">Pelajaran pertama</p><h2 tabindex="-1">' + course.lesson + '</h2>' +
     "<p>" + course.analogy + "</p><ol>" + course.steps.map((step) => "<li>" + step + "</li>").join("") + "</ol>" +
     (interactive ? '<div class="visual"><ul class="number-list" aria-label="Waktu pengiriman terurut" id="number-list"></ul><p id="number-result" aria-live="polite"></p><button id="change-number" class="quiet" aria-pressed="false">Coba ubah paket terakhir</button></div>' : "") +
-    "<p>" + course.extra + '</p><p class="source"><a href="file:///D:/Kuliah/Semester%204/' + course.file + '">' + course.source + "</a></p>" +
+    "<p>" + course.extra + "</p>" + moduleReference(course.file, course.source) +
     '<div class="row"><button id="to-practice" class="primary">Latih pemahaman</button></div></article>' + directory;
   $("to-practice").onclick = () => setView("practice", true);
   bindDirectory();
@@ -310,6 +314,8 @@ function renderPractice(focus = false) {
     const item = currentBank().find((entry) => entry.id === session.ids[session.index]);
     const feedback = session.feedback;
     const order = session.orders?.[session.index] || [0, 1, 2, 3];
+    const correctLetter = letters[order.indexOf(item.answer)];
+    const detailedFeedback = scope !== "all" && item.reasoning;
     const canReplace = !feedback && session.triedIndex !== session.index && fresh.some((question) => question.module === item.module);
     content = '<article class="card"><p class="eyebrow">Soal ' + (session.index + 1) + " dari " + session.ids.length + '</p>' +
       '<progress class="question-progress" aria-label="Jumlah soal yang telah dibahas" max="' + session.ids.length + '" value="' + session.index + '"></progress>' +
@@ -325,8 +331,9 @@ function renderPractice(focus = false) {
         '<details><summary>Buka petunjuk</summary><p>' + escapeHtml(item.hint) + '</p></details><div class="row"><button class="primary">Periksa jawaban</button></div>' : "") +
       "</form>" +
       (feedback ? '<div id="feedback" class="feedback' + (feedback.correct ? "" : " wrong") + '" tabindex="-1" role="status"><strong>' +
-        (feedback.correct ? "Tepat." : "Belum tepat. Jawaban yang tepat adalah " + letters[order.indexOf(item.answer)] + ". " + escapeHtml(item.options[item.answer])) +
-        "</strong><p>" + escapeHtml(item.explanation) + '</p><p class="source"><a href="' + sourceLink(course, item.module) + '">Rujukan BMP Modul ' + item.module + "</a></p>" +
+        (feedback.correct ? "Tepat." : detailedFeedback ? "Belum tepat." : "Belum tepat. Jawaban yang tepat adalah " + correctLetter + ". " + escapeHtml(item.options[item.answer])) +
+        "</strong>" + (detailedFeedback ? moduleExplanation(item, feedback.selected, correctLetter) : "<p>" + escapeHtml(item.explanation) + "</p>") +
+        moduleReference(course.book + "/" + course.book + "_M" + item.module + ".pdf", "Rujukan BMP Modul " + item.module) +
         (feedback.reason ? '<p class="muted">Alasanmu: ' + escapeHtml(feedback.reason) + "</p>" : "") + '</div><div class="row">' +
         (!feedback.correct ? '<button id="retry" class="primary">Coba jawab lagi</button>' : "") +
         '<button id="next" class="' + (feedback.correct ? "primary" : "quiet") + '">' + (session.index + 1 === session.ids.length ? "Lihat hasil" : "Soal berikutnya") + "</button></div>" : "") +
@@ -550,4 +557,5 @@ $("mobile-courses").onchange = (event) => chooseCourse(event.target.value);
 $("scope").onchange = (event) => setScope(event.target.value);
 $("export").onclick = exportProgress;
 window.study = { view: () => view, setView, openProgress };
+$("local-notes").hidden = location.protocol !== "file:";
 render();
