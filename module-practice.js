@@ -222,7 +222,7 @@
         onUpdate();
       });
       fb.append(fbTop);
-      if (Object.hasOwn(formativeReasons, courseId)) {
+      if (Object.hasOwn(formativeReasons, courseId) || Object.hasOwn(december13Reasons, courseId)) {
         const reason = formativeReason(courseId, q);
         if (reason) {
           const explanation = el("div", "mp-explanation");

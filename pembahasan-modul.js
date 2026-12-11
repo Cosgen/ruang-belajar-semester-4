@@ -278,7 +278,127 @@ const laterTestReasons = {
   }
 };
 
+// 13 December exams. Each row is a module; each inner group is one formative test.
+const december13Reasons = {
+  STSI4402: [
+    [
+      ["Kata kuncinya «tata kelola TI». Soal membedakan ranah keputusan dan pengawasan TI dari fungsi administrasi SDM. SDM tetap dibutuhkan untuk menjalankan TI, tetapi konteks pertanyaan adalah kategori dalam kerangka tata kelolanya.", "Unit bisnis dan pelanggan punya kebutuhan serta risiko berbeda. Contohnya, persetujuan untuk perubahan laporan internal bisa lebih sederhana daripada perubahan pada sistem pembayaran."],
+      ["Level 5 adalah tingkat optimalisasi dalam model kematangan yang dipakai soal. Petunjuknya adalah perbaikan berkelanjutan. Prosesnya sudah berjalan baik dan hasil pengukuran dipakai untuk terus memperbaikinya."]
+    ],
+    [
+      ["Soal meminta pengecualian. Tata kelola memilih investasi TI berdasarkan kebutuhan dan tujuan bisnis. Jika urutannya dibalik dan prioritas TI sendiri dijadikan tujuan utama, hubungan TI dengan manfaat bisnis menjadi kabur.", "Auditor menguji apakah kontrol yang dirancang benar-benar dijalankan dan efektif. Misalnya, auditor memeriksa sampel persetujuan pembayaran untuk melihat apakah pemeriksaan kedua sungguh terjadi."],
+      ["Hasil dari desain, transisi, dan operasi menjadi masukan kembali untuk strategi. Kalau suatu layanan sering terganggu saat dipakai, temuannya membantu organisasi memperbaiki standar atau prioritas berikutnya."]
+    ],
+    [
+      ["Penyedia awan bisa melayani banyak pelanggan dengan infrastruktur bersama. Sebagian biaya perangkat dan pemeliharaan internal dapat berkurang, bergantung pada pemakaian dan kontrak.", "Transparansi berarti penyedia dapat menunjukkan bukti bahwa kontrolnya berjalan, misalnya laporan penilaian kontrol. Dari bukti itu, pelanggan dapat menilai perlindungan datanya."],
+      ["Kata kuncinya «melindungi sistem dan data». Keamanan mencakup proses dan kontrol apa saja yang menjaga data serta layanan dari ancaman, misalnya pembatasan akses dan pemulihan data."]
+    ],
+    [
+      ["Kunci BMP menyamakan istilahnya dalam kalimat ini, tetapi keduanya punya fokus berbeda. SOA menjelaskan cara aplikasi disusun dari layanan. SaaS menjelaskan cara perangkat lunak ditawarkan kepada pengguna. Ini butir yang perlu dibaca hati-hati.", "SOA memisahkan kemampuan aplikasi menjadi layanan yang berinteraksi melalui antarmuka. Contohnya, layanan pelacakan bisa diperbarui tanpa mengganti seluruh aplikasi pesanan selama kontrak antarmukanya tetap cocok."],
+      ["Konfigurasi mencatat komponen yang terpasang dan hubungan mereka. Contohnya, versi basis data dan aplikasi yang memakainya membantu tim menilai dampak ketika versi itu diganti."]
+    ],
+    [
+      ["ECM membantu organisasi mengelola dokumen sepanjang siklus hidupnya, mulai dari menyimpan hingga mengendalikan versi dan akses. Contohnya, petugas dapat menemukan prosedur terbaru tanpa menebak berkas mana yang sah.", "Jika dokumen mudah ditemukan dan versi resminya jelas, transaksi bisa lebih cepat dan kesalahan akibat salinan lama berkurang. Itulah hubungan ECM dengan efisiensi, pengendalian, dan biaya."],
+      ["Soal meminta pengecualian dalam daftar fokus audit tata kelola TI yang dipakai modul. Manajemen keuangan merupakan area audit tersendiri, meski data biaya dan anggaran bisa menjadi bukti pendukung audit TI."]
+    ],
+    [
+      ["Aturan tata kelola perlu dijalankan unit bisnis setiap hari. Komitmen pada etika dan integritas membantu memastikan laporan, persetujuan, dan penanganan masalah tetap jujur serta bisa ditelusuri.", "Whistleblower adalah orang yang menyampaikan dugaan pelanggaran kepada pihak yang dapat menindaklanjuti. Contohnya, pegawai memakai kanal pelaporan untuk menyampaikan dugaan manipulasi catatan."],
+      ["Media sosial bisa membantu komunikasi. Risikonya juga perlu dikelola, seperti informasi sensitif terunggah atau nama perusahaan dipakai tanpa izin. Tata kelola menetapkan siapa yang boleh menerbitkan, memantau, dan merespons."]
+    ]
+  ],
+  STSI4209: [
+    [
+      ["Dalam kronologi yang digunakan BMP, 1991 merujuk pada perkenalan web kepada publik. Petunjuk «diperkenalkan» penting karena pembuatan dan peluncuran publik merupakan peristiwa berbeda.", "Download berarti memindahkan data dari server atau sumber jarak jauh ke perangkatmu. Saat kamu mengirim berkas dari perangkatmu ke server, arahnya kebalikan."],
+      ["Kata «isi» menunjuk HTML yang menyusun judul, paragraf, dan elemen lainnya. Istilah «tata letak» dalam soal digunakan luas. Posisi visual dan gaya biasanya diatur dengan CSS."],
+      ["Dalam struktur dasar dokumen, HTML memuat bagian seperti head dan body. Input adalah elemen yang bisa ditambahkan untuk menerima jawaban pengguna, jadi halaman sederhana tidak wajib memilikinya."]
+    ],
+    [
+      ["Cascading Style Sheets adalah kepanjangan CSS. «Cascading» merujuk pada cara browser menentukan aturan gaya mana yang berlaku jika beberapa aturan menyasar elemen yang sama.", "Tahun 1996 pada kunci merujuk pada tonggak standardisasi CSS1 yang dipakai dalam kronologi modul. Kata «diciptakan» di pertanyaan dipakai secara longgar karena gagasan awal dan standardisasi tidak terjadi pada tahun yang sama."],
+      ["Dalam konteks halaman web yang diajarkan, browser menjalankan JavaScript pada sisi pengguna, misalnya untuk menanggapi klik. Itu yang dimaksud client-side di soal."]
+    ],
+    [
+      ["Editor seperti Notepad dipakai untuk menulis dan mengubah teks sumber HTML. Browser lalu membaca teks itu dan menampilkan hasilnya.", "Browser menerjemahkan struktur HTML menjadi halaman yang terlihat. Editor memperlihatkan sumber yang ditulis, sedangkan browser memperlihatkan hasilnya."]
+    ],
+    [
+      ["Bootstrap berfokus pada tata letak dan komponen tampilan. Walaupun punya perilaku berbasis JavaScript, kategorinya di soal dibedakan dari framework aplikasi seperti Vue.", "Soal meminta pengecualian. «Enable» sendiri terlalu umum untuk menjelaskan keunggulan teknis. Bandingkan dengan pilihan yang menyebut sifat framework yang bisa dijelaskan atau diperlihatkan."],
+      ["Sistem reaktif melacak data yang dipakai tampilan. Ketika nilainya berubah, Vue memperbarui bagian tampilan yang bergantung pada nilai tersebut, seperti jumlah barang di keranjang."],
+      ["v-if membaca kondisi. Elemen dirender jika kondisinya benar, misalnya pesan stok kosong yang hanya muncul saat jumlah stok nol."]
+    ],
+    [
+      ["v-bind mengalirkan nilai dari state ke atribut atau properti elemen, misalnya state URL mengisi atribut tautan. Mengubah kontrol di layar tidak otomatis menulis balik ke state lewat v-bind saja.", "v-model menghubungkan kontrol dan state dua arah. Saat kamu mengetik, state ikut berubah. Saat state direset, isi kontrol juga berubah."],
+      ["Computed property menaruh perhitungan turunan di luar template. Tampilan cukup membaca hasil seperti totalKeranjang tanpa menuliskan ulang langkah menghitungnya."],
+      ["Bentuk yang dimaksud adalah interpolasi dengan dua kurung kurawal yang mengapit satu ekspresi penjumlahan, seperti {{ bilangan + 2 }}. Tanda kurung pada opsi yang tercatat tampak tidak rapi. Ikuti pola sintaks ini saat menulis kode."]
+    ],
+    [
+      ["Watch mengamati perubahan nilai dan menjalankan tindakan sebagai responsnya, misalnya mengambil hasil baru setelah kata kunci berubah.", "Computed cocok untuk menghitung hasil turunan dari state, misalnya menjumlahkan harga barang dalam keranjang. Watch dipakai ketika perubahan perlu memicu tindakan."]
+    ],
+    [
+      ["Dalam tipe dasar JavaScript yang dibahas soal, nilai seperti 42 dan 3.5 sama-sama bertipe number. Jika 42 ditulis dengan tanda kutip, nilainya menjadi teks.", "Boolean mewakili dua keadaan logis, true dan false. Contohnya, apakah pengguna sudah memilih opsi atau belum."],
+      ["Dalam versi Vue yang dipakai BMP, filter format mengubah cara teks ditampilkan. Misalnya, nama tampil sebagai huruf kapital sementara nilai aslinya tetap tersimpan seperti saat dimasukkan."],
+      ["v-on menghubungkan kejadian dengan penangannya, misalnya klik atau penekanan tombol keyboard. Penangan baru dipanggil ketika kejadian yang sesuai terjadi."]
+    ],
+    [
+      ["Komponen adalah bagian UI yang bisa dipakai ulang. Dalam istilah Vue yang dijelaskan BMP, setiap kemunculan komponen bekerja sebagai instans dengan data atau masukannya sendiri.", "el dipakai untuk menentukan titik pemasangan aplikasi pada pola yang dibahas BMP. Komponen anak dirender oleh induknya, jadi ia menerima posisi melalui struktur komponen."],
+      ["Canvas adalah elemen HTML yang menyediakan permukaan untuk menggambar. JavaScript kemudian memakai konteks gambar untuk menentukan bentuk, posisi, dan warna."],
+      ["Komponen transition membantu Vue memberi efek saat elemen masuk atau keluar, misalnya panel yang memudar ketika ditampilkan atau ditutup."]
+    ],
+    [
+      ["DBMS berarti Database Management System. Ia adalah perangkat lunak yang membantu membuat, mengubah, dan mengambil catatan dari basis data.", "Istilah bakunya adalah Structured Query Language. SQL digunakan untuk menyatakan operasi seperti mengambil data, misalnya meminta daftar barang yang stoknya rendah."]
+    ]
+  ],
+  FSAP4102: [
+    [
+      ["Individu adalah unit paling kecil. Kita bisa mengamati satu pegawai dahulu sebelum menilai bagaimana kelompoknya bekerja atau bagaimana organisasi berhubungan dengan lingkungan.", "Analisis mikro melihat perilaku orang dan kelompok. Motivasi menjelaskan dorongan seseorang, sedangkan kepemimpinan menjelaskan bagaimana pengaruh bekerja di antara orang-orang."],
+      ["Daur hidup mengibaratkan organisasi seperti makhluk hidup yang lahir, berkembang, dan dapat mengalami kemunduran. Fokusnya adalah bagaimana kebutuhan organisasi berubah sepanjang usia."],
+      ["Perancang perlu menghubungkan kebutuhan organisasi, seperti aturan dan pembagian tugas, dengan kemampuan serta kebutuhan orang yang menjalankannya."]
+    ],
+    [
+      ["Aliran klasik menekankan susunan formal kerja. Kejelasan tugas, wewenang, dan prosedur dipandang membantu kerja organisasi menjadi lebih teratur.", "Weber ingin peran dan syarat jabatan jelas, termasuk pemilihan berdasarkan kemampuan. Jika tugas kabur dan orang dipilih tanpa kriteria, keputusan mudah bergantung pada hubungan pribadi."],
+      ["Sistem tertutup melihat organisasi seolah batasnya memisahkan organisasi dari lingkungan. Model ini menekankan apa yang terjadi di dalamnya."],
+      ["Sistem terdiri dari bagian yang saling memengaruhi. Di toko, kegagalan pencatatan stok bisa mengganggu penjualan dan pengiriman, sehingga hasil ditentukan hubungan antarbagian."]
+    ],
+    [
+      ["Struktur membantu mencapai tujuan dengan menentukan siapa mengerjakan apa dan bagaimana pekerjaan dikoordinasikan. Struktur berfungsi sebagai alat untuk menjalankan pekerjaan.", "Diferensiasi berarti membagi pekerjaan menjadi unit lebih khusus. Contohnya, pekerjaan usaha dibagi menjadi pemasaran, keuangan, dan produksi."],
+      ["Manajer dapat memilih desain karena lingkungan berubah. Jika pelanggan di tiap daerah punya kebutuhan berbeda, struktur terpusat mungkin membuat cabang sulit merespons tepat waktu."],
+      ["Struktur divisional memberi tiap pasar atau wilayah unit yang bisa menyesuaikan pelayanan dengan kebutuhannya. Diversifikasi membuat kebutuhan koordinasinya berbeda dari struktur tunggal."]
+    ],
+    [
+      ["Lingkungan dapat memberi tekanan dari beberapa arah sekaligus. Pelanggan mengubah permintaan, pemasok memengaruhi pasokan, dan aturan menentukan batas operasi.", "Organisasi bertukar sumber daya dengan lingkungan. Menyesuaikan produk atau layanan dengan kebutuhan pihak di luar membantu organisasi memperoleh dukungan agar bisa terus bekerja."],
+      ["Dalam pembedaan yang dipakai soal, teori kontingensi menyoroti kesesuaian dengan kondisi lingkungan. Teori ketergantungan sumber menanyakan pihak mana yang menguasai sumber daya penting sehingga punya pengaruh lebih besar."],
+      ["Penyesuaian internal mengubah cara kerja atau struktur. Penyesuaian eksternal mengubah cara berhubungan dengan pihak luar, misalnya mencari pemasok cadangan ketika pasokan utama tidak stabil."]
+    ],
+    [
+      ["Basis data memungkinkan petugas menemukan atau memperbarui catatan lebih cepat. Informasi itu bisa dipakai untuk mengatur alur pelayanan agar warga tidak memberi data yang sama berulang kali.", "Pilihan teknologi memengaruhi bagaimana pekerjaan dibagi dan keputusan diambil. Bila organisasi ingin mempertahankan struktur tertentu, sistem teknis sebaiknya mendukung pembagian tanggung jawab itu."],
+      ["Perrow mengamati bagaimana pengetahuan dipakai untuk menangani tugas, termasuk seberapa banyak pengecualian muncul dan apakah solusinya mudah dianalisis."],
+      ["Bayangan Naisbitt menghubungkan tiga kemampuan: pengolahan data dari komputer, tayangan audiovisual dari televisi, dan komunikasi jarak jauh dari telepon."]
+    ],
+    [
+      ["Tujuan menjawab hasil apa yang diinginkan. Strategi menghubungkan arah tujuan itu dengan pilihan tindakan dan sumber daya untuk mencapainya.", "Tujuan memberi arah, tindakan menunjukkan langkah yang diambil, dan alokasi sumber daya menunjukkan apa yang dikerahkan. Contohnya, target layanan lebih cepat harus disertai langkah perbaikan dan petugas yang mengerjakannya."],
+      ["Strategi korporasi melihat keseluruhan organisasi. Ia menetapkan peran tiap unit, misalnya unit mana yang dikembangkan dan bagian mana yang memakai sumber daya bersama."],
+      ["Aliran desain mencari kecocokan antara kekuatan serta kelemahan di dalam organisasi dengan peluang dan ancaman di luar. Strategi dipilih dari pertemuan dua kondisi itu."]
+    ],
+    [
+      ["Manajemen atas mengendalikan keputusan strategis dan pembagian sumber daya besar. Keputusan tersebut memengaruhi banyak pihak sehingga sering menjadi tempat tawar-menawar kepentingan.", "Pemilihan manajer utama mengubah siapa yang punya wewenang dan arah keputusan. Karena dampaknya besar bagi banyak kelompok, isu itu mudah berkembang menjadi politis."],
+      ["Reward power berasal dari kemampuan memberikan imbalan. Di kasus ini, orang tersebut berpengaruh karena dapat memberikan promosi jabatan."],
+      ["Pandangan interaksionis menerima bahwa persaingan atau konflik tertentu bisa mendorong perbaikan. Seleksi terbuka, misalnya, dapat merangsang kandidat menunjukkan kemampuan terbaik."]
+    ],
+    [
+      ["Organisasi yang punya pekerjaan serupa dapat berbeda cara mengambil keputusan atau merespons kesalahan. Kebiasaan dan makna bersama itu membuat satu organisasi khas.", "Makna dipelajari bersama oleh anggota, misalnya apa yang dianggap sebagai pelayanan baik. Cara memaknai kebiasaan tersebut memandu tindakan, bahkan ketika aturannya tidak ditulis."],
+      ["Kata kuncinya «dapat diamati». Artefak budaya terlihat dari luar, contohnya tata ruang, upacara, atau seragam. Nilai dan asumsi lebih sulit diamati langsung."],
+      ["Sosialisasi membantu orang baru memahami kebiasaan dan harapan kerja. Ketika anggota menafsirkan prioritas dengan cara yang serupa, koordinasi menuju tujuan lebih mudah."]
+    ],
+    [
+      ["Cerita Friedman dipakai untuk memperlihatkan bahwa perdagangan melampaui asal budaya suatu barang. Jaringan produksi dan pengetahuan distribusi membuat produsen dari negara lain dapat memasoknya.", "Kebijakan baru bekerja ketika pelaksanaannya berjalan. Birokrasi yang berkualitas membantu menerjemahkan kebijakan pemerintah menjadi layanan dan keputusan nyata."],
+      ["Dalam rumusan soal, individu punya otonomi untuk bertindak dan memakai informasi, tetapi tetap berhubungan dengan orang lain. Otonomi berjalan bersama tanggung jawab menjaga hubungan sosial."],
+      ["Kemampuan mengirim berita dalam jumlah jauh lebih besar memberi petunjuk perubahan kapasitas komunikasi. Teknologi informasi mempercepat arus data lintas wilayah dan mendukung hubungan global."]
+    ]
+  ]
+};
+
 function formativeReason(courseId, question) {
+  if (Object.hasOwn(december13Reasons, courseId)) {
+    return december13Reasons[courseId][question.m - 1]?.[question.tf - 1]?.[question.n - 1];
+  }
   if (question.tf === 1) return formativeReasons[courseId]?.[question.m]?.[question.n - 1];
   if (question.n === 1) return laterTestReasons[courseId]?.[question.m + ":" + question.tf];
 }
