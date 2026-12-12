@@ -179,7 +179,11 @@
 
     const key = qKey(q);
     const chosen = cs.answers[key];
+    const governance = courseId === "STSI4402" ? governanceExplanation(q) : null;
     const choicesWrap = el("div", "mp-choices");
+    if (governance && /\b(kecuali|yang bukan|yang salah)\b/i.test(q.p)) {
+      card.append(el("p", "muted", "Soal pengecualian. Cari pilihan yang tidak termasuk atau tidak sesuai."));
+    }
 
     q.k.forEach((optLetter, i) => {
       const optText = q.o[i];
@@ -212,7 +216,7 @@
       const fbTop = el("div", "mp-fb-head");
       fbTop.append(
         el("strong", "", ok ? "Benar!" : `Kurang tepat (jawaban Anda: ${chosen}).`),
-        el("span", "mp-fb-key", `Kunci Resmi Modul: ${q.a}. ${ansText}`)
+        el("span", "mp-fb-key", governance ? `Kunci Resmi Modul: ${q.a}` : `Kunci Resmi Modul: ${q.a}. ${ansText}`)
       );
       const retryBtn = el("button", "mp-retry-link", "Ulangi soal ini");
       retryBtn.type = "button";
@@ -222,9 +226,14 @@
         onUpdate();
       });
       fb.append(fbTop);
-      const details = getFormativeExplanation(courseId, q, chosen);
+      const details = governance || getFormativeExplanation(courseId, q, chosen);
       if (details) {
         const explanation = el("div", "mp-explanation");
+        if (governance) {
+          const clue = el("p", "mp-clue");
+          clue.append(el("strong", "", "Kata penentu"), document.createTextNode(` — ${governance.clue}`));
+          explanation.append(clue);
+        }
         const heading = details.guided ? "Cara menalar soal ini" : "Kenapa jawabannya begitu?";
         explanation.append(el("strong", "", heading), el("p", "", details.reason));
         const illustration = el("div", "mp-example");
