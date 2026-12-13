@@ -12,10 +12,13 @@ try {
   $("storage-notice").hidden = false;
 }
 
-const requestedCourse = new URLSearchParams(location.search).get("course");
+const entryParams = new URLSearchParams(location.search);
+const requestedCourse = entryParams.get("course");
 let course = courses.find((item) => item.id === (requestedCourse || state.course)) || courses[0];
 let scope = state.scopes[course.id] || "all";
-let view = state.sessions[sessionKey()] ? "practice" : "lesson";
+let view = course.id === "FSAP4102" && entryParams.get("paket") === "pdf"
+  ? "module-practice"
+  : state.sessions[sessionKey()] ? "practice" : "lesson";
 
 for (const [key, savedSession] of Object.entries(state.sessions)) {
   if (!savedSession.recorded && savedSession.index === savedSession.ids.length) {
@@ -144,7 +147,7 @@ function render() {
   for (const mode of ["lesson", "practice", "module-practice"]) $(mode).hidden = view !== mode;
   if (view === "lesson") renderLesson();
   else if (view === "practice") renderPractice();
-  else if (window.ModulePractice) window.ModulePractice.render(state.course, scope);
+  else if (window.ModulePractice) window.ModulePractice.render(course.id, scope);
 }
 
 function renderLesson() {

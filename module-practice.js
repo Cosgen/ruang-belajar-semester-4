@@ -5,6 +5,7 @@
   let lastTopScope = null;
   let shuffleSeeds = {};
   let modalEl = null;
+  let organizationPacketOpen = new URLSearchParams(location.search).get("paket") === "pdf";
 
   function loadStore() {
     try {
@@ -325,6 +326,13 @@
     }
 
     const cs = getCourseState(courseId, courseData);
+    if (courseId === "FSAP4102" && organizationPacketOpen) {
+      renderOrganizationPacket(root, cs, () => {
+        organizationPacketOpen = false;
+        render(courseId, topScope);
+      });
+      return;
+    }
 
     // Sync only when user explicitly changes top #scope dropdown on the active course
     if (lastCourseId !== courseId) {
@@ -377,6 +385,16 @@
     );
     topBar.append(titles, summaryPill);
     panel.append(topBar);
+    if (courseId === "FSAP4102") {
+      const packetButton = el("button", "quiet", "Buka paket soal dari PDF");
+      packetButton.type = "button";
+      packetButton.onclick = () => {
+        organizationPacketOpen = true;
+        rerender();
+        root.querySelector("h2").focus();
+      };
+      panel.append(packetButton);
+    }
 
     // Scope mode switcher: Per Modul vs Keseluruhan Modul
     const modeRow = el("div", "mp-mode-row");
@@ -599,6 +617,146 @@
 
     // 3. Dedicated Latihan Uraian Section
     renderLatihanSection(root, courseData, cs, rerender);
+  }
+
+  const statementChoices = [
+    ["13", "1 dan 3 benar"], ["23", "2 dan 3 benar"],
+    ["12", "1 dan 2 benar"], ["123", "Semuanya benar"]
+  ];
+
+  function renderOrganizationPacket(root, courseState, back) {
+    const packet = courseState.pdfPacket ||= { filter: "all", layout: "single", index: 0, answers: {} };
+    const filtered = organizationPacket.filter((q) => packet.filter === "all" ||
+      (q.options.length === 3) === (packet.filter === "statement"));
+    const rerender = () => {
+      saveStore();
+      renderOrganizationPacket(root, courseState, back);
+    };
+    const button = (label, action, style = "quiet") => {
+      const node = el("button", style, label);
+      node.type = "button";
+      node.onclick = action;
+      return node;
+    };
+    const control = (id, label, items, value, onChange) => {
+      const wrap = el("div", "scope-control");
+      const caption = el("label", "", label);
+      caption.htmlFor = id;
+      const select = el("select");
+      select.id = id;
+      for (const [key, name] of items) {
+        const option = el("option", "", name);
+        option.value = key;
+        select.append(option);
+      }
+      select.value = value;
+      select.onchange = () => {
+        onChange(select.value);
+        document.getElementById(id)?.focus();
+      };
+      wrap.append(caption, select);
+      return wrap;
+    };
+
+    root.replaceChildren();
+    const panel = el("section", "card mp-panel");
+    const title = el("h2", "", "Paket PDF — Teori Organisasi");
+    title.tabIndex = -1;
+    panel.append(title, el("p", "muted", "Soal ditulis ulang dari lampiran dan dirujuk dengan nomor halaman. Jawaban dan pembahasan disusun untuk latihan."));
+    panel.append(
+      control("organization-question-type", "Jenis soal", [["all", "Semua soal"], ["statement", "Pernyataan"], ["normal", "Pilihan ganda biasa"]], packet.filter, (value) => {
+        packet.filter = value;
+        packet.index = 0;
+        rerender();
+      }),
+      control("organization-layout", "Tampilan", [["single", "Satu per satu"], ["full", "Versi lengkap"]], packet.layout, (value) => {
+        packet.layout = value;
+        rerender();
+      })
+    );
+    const gradable = (q) => q.options.length === 4 || statementChoices.some(([key]) => key === q.answer);
+    const graded = filtered.filter((q) => gradable(q) && packet.answers[q.page] !== undefined);
+    const score = graded.filter((q) => packet.answers[q.page] === q.answer).length;
+    panel.append(el("p", "muted", `${filtered.length} soal · ${score}/${graded.length} benar dari soal yang dinilai`), button("Kembali ke soal modul", back));
+    root.append(panel);
+
+    packet.index = Math.max(0, Math.min(packet.index, filtered.length - 1));
+    if (packet.layout === "single") {
+      panel.append(control("organization-jump", "Lompat ke soal", filtered.map((q, i) => [String(i), `${i + 1} · hlm. ${q.page}`]), String(packet.index), (value) => {
+        packet.index = Number(value);
+        rerender();
+      }));
+    }
+    const list = packet.layout === "full" ? filtered : [filtered[packet.index]];
+    for (const q of list) {
+      const card = el("article", "card mp-qcard");
+      const statement = q.options.length === 3;
+      const choices = statement ? statementChoices : q.options.map(({ label }, i) => [String(i + 1), label]);
+      const chosen = packet.answers[q.page];
+      const feedback = chosen !== undefined;
+      card.append(el("p", "mp-qbadge", `Hlm. ${q.page} PDF · ${statement ? "Pernyataan" : "Pilihan ganda biasa"}`), el("h3", "", q.prompt));
+      if (statement) {
+        const statements = el("div");
+        q.options.forEach(({ label }, i) => statements.append(el("p", "", `${i + 1}) ${label}`)));
+        card.append(statements);
+      }
+      const actions = el("div", "mp-choices");
+      choices.forEach(([key, name], i) => {
+        const option = button(`${"ABCD"[i]}. ${name}`, () => {
+          packet.answers[q.page] = key;
+          rerender();
+          document.getElementById("organization-feedback-" + q.page)?.focus();
+        }, "choice mp-choice");
+        if (feedback && key === q.answer) option.classList.add("is-correct");
+        if (feedback && key === chosen && key !== q.answer && gradable(q)) option.classList.add("is-wrong");
+        option.setAttribute("aria-pressed", String(key === chosen));
+        actions.append(option);
+      });
+      card.append(actions);
+      if (feedback) {
+        const result = el("div", "feedback mp-feedback");
+        result.id = "organization-feedback-" + q.page;
+        result.tabIndex = -1;
+        const answerIndex = choices.findIndex(([key]) => key === q.answer);
+        const heading = answerIndex < 0 ? "Butir ini tidak dinilai" :
+          `${chosen === q.answer ? "Tepat" : "Kurang tepat"} · Jawaban ${"ABCD"[answerIndex]}`;
+        result.append(el("strong", "", heading));
+        if (q.note) result.append(el("p", "", q.note));
+        if (statement) {
+          q.options.forEach(({ reason }, i) => {
+            result.append(el("p", "", `Pernyataan ${i + 1} · ${reason}`));
+          });
+          choices.forEach(([key, name], i) => {
+            const missing = [...q.answer].filter((number) => !key.includes(number));
+            const extra = [...key].filter((number) => !q.answer.includes(number));
+            const why = [missing.length && "melewatkan " + missing.join(" dan "), extra.length && "memasukkan " + extra.join(" dan ")].filter(Boolean).join(" serta ");
+            result.append(el("p", "", `${"ABCD"[i]}. ${name} — ${why || "kombinasi sesuai dengan semua pernyataan yang tepat"}.`));
+          });
+        } else {
+          q.options.forEach(({ label, reason }, i) => {
+            result.append(el("p", "", `${"ABCD"[i]}. ${label} — ${reason}`));
+          });
+        }
+        result.append(button("Ulangi soal ini", () => {
+          delete packet.answers[q.page];
+          rerender();
+          document.getElementById("organization-question-" + q.page)?.querySelector("button")?.focus();
+        }));
+        card.append(result);
+      }
+      card.id = "organization-question-" + q.page;
+      root.append(card);
+    }
+    if (packet.layout === "single") {
+      const pager = el("div", "mp-pager");
+      const prev = button("Sebelumnya", () => { packet.index--; rerender(); root.querySelector("h3")?.focus(); });
+      const next = button("Berikutnya", () => { packet.index++; rerender(); root.querySelector("h3")?.focus(); }, "primary");
+      root.querySelector("h3").tabIndex = -1;
+      prev.disabled = packet.index === 0;
+      next.disabled = packet.index === filtered.length - 1;
+      pager.append(prev, next);
+      root.append(pager);
+    }
   }
 
   function handleScopeSelect(courseId, scopeVal) {
